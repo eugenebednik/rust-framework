@@ -17,6 +17,7 @@ Pass the same condition to `with_count_where` to count matching posts without lo
 ### Added
 
 * [Optional filters](docs/queries.md#combining-conditions) skip missing values with `eq_if_some` and `contains_if_some`. `db::any_present` joins conditions with `or` and skips the group when none apply.
+* [S3 disks](docs/filesystem.md#s3-compatible-disks) now support `connect_timeout` to limit how long opening a connection takes and `timeout` to limit each request attempt. [#1121](https://github.com/laravel/rust-framework/pull/1121)
 * The [query builder](docs/queries.md#retrieving-rows) now returns a `404` for missing rows when you use `first_or_fail` or `find_or_fail`.
 * [`request.bound()`](docs/routing.md#records-in-route-parameters) and [validation rules](docs/validation.md#authorizing-with-a-policy) can infer the route parameter from the model's name in snake case, such as `{blog_post}` for `BlogPost`. You may still name the parameter explicitly.
 * [Form inputs](docs/validation.md#adding-rules-from-the-request) can combine `rules = Self::rules` with `anyone`, `authenticated`, or a policy.
